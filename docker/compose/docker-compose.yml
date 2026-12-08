@@ -1,0 +1,31 @@
+name: opentenbase-quickstart
+
+services:
+  opentenbase:
+    build:
+      context: .
+      args:
+        OPENTENBASE_VERSION: "${OPENTENBASE_VERSION:-5.0}"
+    image: "opentenbase-quickstart:${OPENTENBASE_VERSION:-5.0}"
+    platform: linux/amd64
+    restart: on-failure:3
+    environment:
+      OTB_VERSION: "${OPENTENBASE_VERSION:-5.0}"
+    ports:
+      - "${OTB_HOST_PORT:-11000}:11000"
+    volumes:
+      - otb-install:/data/opentenbase/install
+      - otb-run:/data/opentenbase/run
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    shm_size: 1gb
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /data/opentenbase/run/.initialized && pg_isready -h 127.0.0.1 -p 11000 -U opentenbase -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 300s
+
+volumes:
+  otb-install:
+  otb-run:
