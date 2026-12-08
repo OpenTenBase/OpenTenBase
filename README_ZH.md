@@ -109,6 +109,12 @@ make install
 ## 安装
 使用 OPENTENBASE\_CTL 工具来搭建一个集群，例如：搭建一个具有1个全局事务管理节点(GTM)、1个协调器节点(COORDINATOR)以及2个数据节点(DATANODE)的集群。
 <img src="images/topology.png" width="50%" />
+
+> **Docker Compose 快速部署**：如果希望不编译源码，直接启动单机开发实例，
+> 请参考 [docker/compose/README_ZH.md](docker/compose/README_ZH.md)。在仓库
+> 根目录执行 `docker compose -f docker/compose/docker-compose.yml up -d --build`
+> 即可。
+
 ### 准备工作
 
 #### 1. 安装 opentenbase 并将 opentenbase 安装包的路径导入到环境变量中。

@@ -113,6 +113,12 @@ make install
 ## Installation
 Use OPENTENBASE\_CTL tool to build a cluster, for example: a cluster with a global transaction management node (GTM), a coordinator(COORDINATOR) and two data nodes (DATANODE).
 <img src="images/topology.png" width="50%" />
+
+> **Docker Compose quick start**: To start a single-node development instance
+> without compiling from source, see
+> [docker/compose/README.md](docker/compose/README.md). From a repository
+> checkout, run `docker compose -f docker/compose/docker-compose.yml up -d --build`.
+
 ### Preparation
 
 #### 1. Install opentenbase and import the path of opentenbase installation package into environment variable.
