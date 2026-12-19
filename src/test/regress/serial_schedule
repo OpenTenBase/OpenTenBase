@@ -218,6 +218,7 @@ test: indexing
 test: explain
 test: event_trigger
 test: stats
+test: stats_analyze
 test: xc_create_function
 test: xc_groupby
 test: xc_distkey

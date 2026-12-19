@@ -934,6 +934,9 @@ pgstat_report_stat(bool force)
 			}
 		}
 
+		/* Reuse the slots without reporting their counts again at backend exit. */
+		memset(tsa->tsa_entries, 0, tsa->tsa_used * sizeof(PgStat_TableStatus));
+		tsa->tsa_used = 0;
 	}
 
 	/*
@@ -1490,14 +1493,33 @@ pgstat_report_analyze(Relation rel,
 	if (rel->pgstat_info != NULL)
 	{
 		PgStat_TableXactStatus *trans;
+		PgStat_TableCounts *counts = &rel->pgstat_info->t_counts;
+		bool		truncated = false;
 
 		for (trans = rel->pgstat_info->trans; trans; trans = trans->upper)
 		{
+			if (trans->truncated)
+				truncated = true;
 			livetuples -= trans->tuples_inserted - trans->tuples_deleted;
 			deadtuples -= trans->tuples_updated + trans->tuples_deleted;
 		}
+
+		/*
+		 * ANALYZE replaces the collector's estimate.  Don't replay pending
+		 * changes from earlier commits against that estimate.  An uncommitted
+		 * TRUNCATE hides the old rows and may roll back, so keep their counts
+		 * in that case.
+		 */
+		if (!truncated)
+		{
+			counts->t_delta_live_tuples = 0;
+			counts->t_truncated = false;
+			if (resetcounter)
+				counts->t_changed_tuples = 0;
+		}
+
 		/* count stuff inserted by already-aborted subxacts, too */
-		deadtuples -= rel->pgstat_info->t_counts.t_delta_dead_tuples;
+		deadtuples -= counts->t_delta_dead_tuples;
 		/* Since ANALYZE's counts are estimates, we could have underflowed */
 		livetuples = Max(livetuples, 0);
 		deadtuples = Max(deadtuples, 0);
