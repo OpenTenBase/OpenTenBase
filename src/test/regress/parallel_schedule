@@ -197,6 +197,7 @@ test: event_trigger
 
 # run stats by itself because its delay may be insufficient under heavy load
 test: stats
+test: stats_analyze
 
 # ----------
 # Postgres-XC additional tests
