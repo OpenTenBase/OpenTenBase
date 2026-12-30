@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!entrypoint.sh
+!scp-wrapper.sh
+!initdb/
+!initdb/*.sql
