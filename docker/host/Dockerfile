@@ -23,7 +23,7 @@ RUN apt-get update && \
         iputils-ping # ping command
 
 # Clone the source code repository
-RUN git clone https://github.com/OpenTenBase/OpenTenBase /data/opentenbase/OpenTenBase
+RUN git clone --branch v5.0-release --single-branch https://github.com/OpenTenBase/OpenTenBase.git /data/opentenbase/OpenTenBase
 
 # Set environment variables
 ENV SOURCECODE_PATH=/data/opentenbase/OpenTenBase

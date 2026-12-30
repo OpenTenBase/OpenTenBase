@@ -6,6 +6,8 @@ ___
 
 **Language**: [English](README.md) | [简体中文](README_ZH.md)
 
+This guide covers the OpenTenBase 5.0 distributed database. Use `v5.0-release` to build the cluster and [submit changes](CONTRIBUTING.md). The default branch [`master`](https://github.com/OpenTenBase/OpenTenBase/tree/master) is for PostgreSQL 18 core development.
+
 OpenTenBase is an advanced enterprise-level database management system based on prior work of Postgres-XL project. It supports an extended subset of the SQL standard, including transactions, foreign keys, user-defined types and functions. Additionally, it adds parallel computing, security, management, audit and other functions.
 
 OpenTenBase has many language interfaces similar to PostgreSQL, many of which are listed here:
@@ -17,9 +19,7 @@ An OpenTenBase cluster consists of multiple CoordinateNodes, DataNodes, and GTM 
 
 Users always connect to the CoordinateNodes, which divide up the query into fragments that are executed in the DataNodes, and collect the results.
 
-The latest version of this software may be obtained at:
-
-	https://github.com/OpenTenBase/OpenTenBase
+[OpenTenBase 5.0 distributed database source](https://github.com/OpenTenBase/OpenTenBase/tree/v5.0-release)
 
 For more information look at our website located at:
 
@@ -84,14 +84,8 @@ visudo
 su - opentenbase
 cd /data/opentenbase/
 
-# Direct GitHub clone (recommended when network is good)
-git clone https://github.com/OpenTenBase/OpenTenBase
-
-# Alternative 1: use ghfast.top proxy for acceleration
-# git clone https://ghfast.top/https://github.com/OpenTenBase/OpenTenBase.git
-
-# Alternative 2: use the Gitee mirror
-# git clone https://gitee.com/opentenbase/OpenTenBase.git
+# If using a mirror, verify that it provides the v5.0-release branch.
+git clone --branch v5.0-release --single-branch https://github.com/OpenTenBase/OpenTenBase.git
 
 export SOURCECODE_PATH=/data/opentenbase/OpenTenBase
 export INSTALL_PATH=/data/opentenbase/install/

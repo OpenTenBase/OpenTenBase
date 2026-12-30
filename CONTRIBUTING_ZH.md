@@ -15,14 +15,14 @@
 * 在创建一个新issue时, 请提供详细的描述, 截图或者短的视频，以帮助我们定位问题
 
 ## Pull Request  
-我们欢迎每个人为我们的产品贡献代码，代码团队将监控所有的 Pull Requests，我们将进行相应的代码审查和测试。测试通过后，我们将接受 PR，但不会立即合并到主分支。
+OpenTenBase 5.0 分布式数据库及集群工具的改动由社区在 `v5.0-release` 分支上评审和测试。涉及 PostgreSQL 18 通用内核的改动，请参阅[主线贡献指南](https://github.com/OpenTenBase/OpenTenBase/blob/master/.github/CONTRIBUTING.md#中文)。
 
 请在完成 PR 之前确认：
 
 
-1. 从主分支分叉出自己的分支
+1. 从 `v5.0-release` 创建开发分支
 2. 修改代码后，请相应地修改文档和注释
 3. 在新创建的文件中添加许可和版权声明
 4. 确保一致的代码风格
 5. 进行充分的测试
-6. 然后，您可以将代码提交到 dev 分支
+6. 创建 Pull Request 时，选择 `OpenTenBase/OpenTenBase` 的 `v5.0-release` 作为目标分支

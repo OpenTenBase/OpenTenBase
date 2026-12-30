@@ -3,6 +3,10 @@
 ___
 # OpenTenBase 数据库管理系统
 
+[English](README.md) · 简体中文
+
+本指南适用于 OpenTenBase 5.0 分布式数据库。获取源码和[提交改动](CONTRIBUTING_ZH.md)时，请选择 `v5.0-release` 分支。默认分支 [`master`](https://github.com/OpenTenBase/OpenTenBase/tree/master) 用于 PostgreSQL 18 内核开发。
+
 OpenTenBase 是基于 Postgres-XL 项目的先进企业级数据库管理系统。它支持SQL标准的扩展子集，包括事务、外键、用户定义类型和函数。此外，它还添加了并行计算、安全性、管理、审计和其他功能。
 
 OpenTenBase具有许多类似于PostgreSQL的语言接口，其中的一些可以在下面的链接中找到：
@@ -14,9 +18,7 @@ OpenTenBase具有许多类似于PostgreSQL的语言接口，其中的一些可�
 
 用户总是连接到 CoordinateNodes，CoordinateNodes 将查询分解为在 DataNodes 中执行的片段，并收集结果。
 
-您可以在以下链接获取 OpenTenBase 软件的最新版本：
-
-	https://github.com/OpenTenBase/OpenTenBase
+[OpenTenBase 5.0 分布式数据库源码](https://github.com/OpenTenBase/OpenTenBase/tree/v5.0-release)
 
 更多信息可以从我们的网站中获取：
 
@@ -80,14 +82,8 @@ visudo
 su - opentenbase
 cd /data/opentenbase/
 
-# GitHub 直连（网络畅通时推荐）
-git clone https://github.com/OpenTenBase/OpenTenBase
-
-# 备选 1：使用 ghfast.top 代理加速
-# git clone https://ghfast.top/https://github.com/OpenTenBase/OpenTenBase.git
-
-# 备选 2：使用 Gitee 镜像
-# git clone https://gitee.com/opentenbase/OpenTenBase.git
+# 若使用镜像，请先确认镜像已同步 v5.0-release 分支。
+git clone --branch v5.0-release --single-branch https://github.com/OpenTenBase/OpenTenBase.git
 
 export SOURCECODE_PATH=/data/opentenbase/OpenTenBase
 export INSTALL_PATH=/data/opentenbase/install/
