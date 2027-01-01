@@ -1,6 +1,12 @@
 <img src="images/OpenTenBase_logo.svg" width="60%" />
 
 ___
+
+<p align="center">
+  <a href="./README.md">English</a> |
+  <a href="./README_ZH.md">简体中文</a>
+</p>
+
 # OpenTenBase 数据库管理系统
 
 [English](README.md) · 简体中文
