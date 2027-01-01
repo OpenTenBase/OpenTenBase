@@ -2211,9 +2211,14 @@ void bind_thread_to_cores (cpu_set_t cpuset)
    pthread_t current_thread = pthread_self(); 
    int r;
 
+   /*
+    * CPU affinity is only a performance hint, never let it break startup.
+    * On machines with very few CPUs the requested set can be invalid, and
+    * pthread_setaffinity_np() then returns EINVAL; continue without binding.
+    */
    if((r = pthread_setaffinity_np(current_thread, sizeof(cpu_set_t), &cpuset)))
    {
-		elog(ERROR, "binding threads failed for %d", r);
+		elog(WARNING, "binding threads failed for %d, continue without affinity", r);
    }
 }
 
@@ -2226,9 +2231,13 @@ void bind_timekeeper_thread(void)
 	/*
 	 * cpu 0 is reserved for OSS, to ensure that the timekeeper
 	 * can handle it in a timely manner dedicate cpu 1 to the
-	 * timekeeper thread
+	 * timekeeper thread. On a single-cpu machine cpu 1 does not exist, so
+	 * fall back to cpu 0.
 	 */
-	CPU_SET(1, &cpuset);
+	if (get_nprocs() > 1)
+		CPU_SET(1, &cpuset);
+	else
+		CPU_SET(0, &cpuset);
 
 	bind_thread_to_cores(cpuset);
 }
@@ -2245,7 +2254,17 @@ void bind_service_threads(void)
 	{
 		CPU_SET(cpu, &cpuset);
 	}
-	
+
+	/*
+	 * With <= 2 cpus the loop above leaves the set empty; nothing to bind,
+	 * keep the default affinity and continue.
+	 */
+	if (cpu_num <= 2)
+	{
+		elog(LOG, "only %d cpu(s) available, skip binding service threads", cpu_num);
+		return;
+	}
+
 	bind_thread_to_cores(cpuset);
 }
 
